@@ -1,2 +1,5 @@
-# Combine-Overwatch-Snipers-Source-Code
-Source code for CSM, or something, why is called CSM when it should be COS lmao
+# CSM Source code for [Killing Floor 2](https://store.steampowered.com/app/232090/Killing_Floor_2/)
+
+the Mod: https://steamcommunity.com/sharedfiles/filedetails/?id=3729188684
+
+to compile this you need to download the mod which holds all the assets (and preferablly rename everything before compiling)
