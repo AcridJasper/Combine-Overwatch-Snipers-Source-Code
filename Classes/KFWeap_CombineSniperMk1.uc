@@ -211,10 +211,16 @@ function AdjustDamage(out int InDamage, class<DamageType> DamageType, Actor Dama
 
 simulated function ZoomIn(bool bAnimateTransition, float ZoomTimeToGo)
 {
+	local KFGameEngine KFEngine;
+
     super.ZoomIn(bAnimateTransition, ZoomTimeToGo);
 
     if( IronsightZoomInSound != none && Instigator != none && Instigator.IsLocallyControlled() )
     {
+		KFEngine = KFGameEngine(class'Engine'.static.GetEngine());
+    	if( KFEngine != none )
+    		IronsightZoomInSound.VolumeMultiplier = KFEngine.SFxVolumeMultiplier / 200;
+
         if( ToggleParascope )
         {
 			PlaySoundBase(IronsightZoomInSound, false);
@@ -227,10 +233,16 @@ simulated function ZoomIn(bool bAnimateTransition, float ZoomTimeToGo)
 
 simulated function ZoomOut( bool bAnimateTransition, float ZoomTimeToGo )
 {
+	local KFGameEngine KFEngine;
+
 	super.ZoomOut( bAnimateTransition, ZoomTimeToGo );
 
     if( IronsightZoomOutSound != none && Instigator != none && Instigator.IsLocallyControlled() )
     {
+		KFEngine = KFGameEngine(class'Engine'.static.GetEngine());
+    	if( KFEngine != none )
+    		IronsightZoomOutSound.VolumeMultiplier = KFEngine.SFxVolumeMultiplier / 200;
+
         if( ToggleParascope )
         {
 			PlaySoundBase(IronsightZoomOutSound, false);
@@ -456,8 +468,25 @@ simulated function PlayFiringSound( byte FireModeNum )
 
 		// SoundCues
         if( UsedFireModeNum < WeaponSoundCueFireSound.Length )
+        {
 			WeaponPlayFireSound(WeaponSoundCueFireSound[UsedFireModeNum].ThirdpersonSoundCue, WeaponSoundCueFireSound[UsedFireModeNum].FirstPersonSoundCue);
+			UpdateWeaponFireVolume();
+        }
 	}
+}
+
+simulated function UpdateWeaponFireVolume()
+{
+	local KFGameEngine KFEngine;
+
+	KFEngine = KFGameEngine(class'Engine'.static.GetEngine());
+    if( KFEngine != none )
+    {
+    	WeaponSoundCueFireSound[0].FirstPersonSoundCue.VolumeMultiplier = KFEngine.SFxVolumeMultiplier / 300;
+    	WeaponSoundCueFireSound[0].ThirdpersonSoundCue.VolumeMultiplier = KFEngine.SFxVolumeMultiplier / 300;
+    	WeaponSoundCueFireSound[1].FirstPersonSoundCue.VolumeMultiplier = KFEngine.SFxVolumeMultiplier / 300;
+    	WeaponSoundCueFireSound[1].ThirdpersonSoundCue.VolumeMultiplier = KFEngine.SFxVolumeMultiplier / 300;
+    }
 }
 
 exec function ChangePrimaryFirstPersonVolume(float VolumeLevel)
